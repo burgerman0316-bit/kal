@@ -1,0 +1,535 @@
+<HTML>
+<HEAD>
+  <meta http-equiv="x-ua-compatible" content="ie=8">
+  <TITLE>Kaneland Application Launcher</TITLE>
+    <HTA:APPLICATION ID="oHTA"
+     APPLICATIONNAME="KAL"
+     BORDER="normal"
+     BORDERSTYLE="normal"
+     CAPTION="yes"
+     CONTEXTMENU="no"
+     ICON=""
+     MAXIMIZEBUTTON="yes"
+     MINIMIZEBUTTON="yes"
+     SHOWINTASKBAR="yes"
+     SINGLEINSTANCE="no"
+   navigable="yes"     
+     SYSMENU="no"
+     VERSION="1.0"
+     WINDOWSTATE="maximize"/>
+     
+<SCRIPT LANGUAGE="VBScript">    
+Sub Window_onLoad
+
+  Set wshShell = CreateObject( "WScript.Shell" )
+
+  strComputerName = wshShell.ExpandEnvironmentStrings( "%COMPUTERNAME%" )
+
+  Window.Document.Title = "Kaneland Application Launcher on " & strComputerName
+
+End Sub  
+</SCRIPT>
+
+<SCRIPT LANGUAGE="VBScript">
+Const COLLECT_URL = "https://kal.kaneland.org/kal/kal_collect.php"
+
+Dim context
+context = "student.kms.kaneland"
+
+Sub TrackClick(appId)
+    Dim req, payload
+    payload = "app_id=" & appId & "&context=" & context
+
+    On Error Resume Next
+    Set req = CreateObject("MSXML2.ServerXMLHTTP.6.0")
+    req.setOption 2, 13056      
+    req.open "POST", COLLECT_URL, False
+    req.setRequestHeader "Content-Type", "application/x-www-form-urlencoded"
+    req.send payload
+
+    If Err.Number <> 0 Then
+        MsgBox "TrackClick runtime error: " & Err.Description
+        Err.Clear
+    ElseIf req.Status <> 200 Then
+        MsgBox "TrackClick HTTP " & req.Status & " – " & req.StatusText
+    End If
+End Sub
+
+</SCRIPT>
+
+     
+  <SCRIPT type="text/javascript">
+
+  /* This function also retrieves the value of the commandLine property,
+     which cannot be set as an attribute.  */
+   
+  window.onload = function ()
+  {
+     sTempStr = "applicationName  = " + oHTA.applicationName + "\n" + 
+                "border           = " + oHTA.border          + "\n" +
+                "borderStyle      = " + oHTA.borderStyle     + "\n" + 
+                "caption          = " + oHTA.caption         + "\n" +
+                "commandLine      = " + oHTA.commandLine     + "\n" +
+                "icon             = " + oHTA.icon            + "\n" +
+                "maximizeButton   = " + oHTA.maximizeButton  + "\n" +
+                "minimizeButton   = " + oHTA.minimizeButton  + "\n" + 
+                "showInTaskBar    = " + oHTA.showInTaskbar   + "\n" +
+                "singleInstance   = " + oHTA.singleInstance  + "\n" +  
+                "sysMenu          = " + oHTA.sysMenu         + "\n" + 
+                "version          = " + oHTA.version         + "\n" + 
+                "windowState      = " + oHTA.windowState     + "\n" ;          
+  }
+  </SCRIPT>
+
+<SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app308">
+      <!--
+       TrackClick 308
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://password.kaneland.org")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app257">
+      <!--
+       TrackClick 257
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("shutdown.exe /l")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app357">
+      <!--
+       TrackClick 357
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://www.aleks.com/login")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app154">
+      <!--
+       TrackClick 154
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("""C:\apps\Alfred's Interactive Musician\Alfred Interactive Musician.exe""")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app140">
+      <!--
+       TrackClick 140
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("""C:\APPS\ATRT 3 Plus\Student\ATRT3_S.lnk""")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app153">
+      <!--
+       TrackClick 153
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("G:\apps\audacity\audacity.lnk")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app251">
+      <!--
+       TrackClick 251
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("""G:\APPS\AtHomeTutor\Avancemos1\@HomeTutor.exe""")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app201">
+      <!--
+       TrackClick 201
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("C:\windows\system32\calc.exe")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app382">
+      <!--
+       TrackClick 382
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://www.canva.com/login/sso/06919236-31f2-48ac-bb8e-eb5be06a2f4e")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app319">
+      <!--
+       TrackClick 319
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://kaneland.instructure.com/login/google")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app344">
+      <!--
+       TrackClick 344
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("http://www.cavendishsquaredigital.com/login?username=khmiddle&password=harter")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app242">
+      <!--
+       TrackClick 242
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("C:\apps\CodeBlocks\codeblocks.lnk")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app156">
+      <!--
+       TrackClick 156
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("""G:\APPS\TSP\Colonization\COLONIZE.lnk""")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app379">
+      <!--
+       TrackClick 379
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://app.discoveryeducation.com/learn/signin")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app281">
+      <!--
+       TrackClick 281
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("http://www.kaneland.org")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app53">
+      <!--
+       TrackClick 53
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("www.school.eb.com")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app9">
+      <!--
+       TrackClick 9
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("G:\Apps\ExamView5\evplay.exe")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app202">
+      <!--
+       TrackClick 202
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://www.explodethecode.com/login/")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app334">
+      <!--
+       TrackClick 334
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://digital.scholastic.com/site/launch/fflix?ucn=600126209")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app343">
+      <!--
+       TrackClick 343
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://infotrac.galegroup.com/itweb/sug13862?db=OVIC")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app18">
+      <!--
+       TrackClick 18
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("""G:\Apps\GeoSketch\GSP 4.06.exe""")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app213">
+      <!--
+       TrackClick 213
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("chrome http://gmail.kaneland.org")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app231">
+      <!--
+       TrackClick 231
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("chrome --start-maximized --allow-outdated-plugins --always-authorize-plugins www.kaneland.org")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app262">
+      <!--
+       TrackClick 262
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://classroom.google.com")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app289">
+      <!--
+       TrackClick 289
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("http://drive.google.com/a/kaneland.org")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app3">
+      <!--
+       TrackClick 3
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("""G:\apps\Google\Google Earth\client\GoogleEarth.lnk""")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app362">
+      <!--
+       TrackClick 362
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://papi.hmhco.com/login/initialize?iss=hmh-prod-2a58cab9-b029-432a-b778-7d53bdabc415")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app252">
+      <!--
+       TrackClick 252
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("G:\APPS\HoltOneStopStudent\icons")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app160">
+      <!--
+       TrackClick 160
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("""G:\APPS\HoltPuzzlePro\PuzzlePlayer\Holt PuzzlePro Player.lnk""")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app37">
+      <!--
+       TrackClick 37
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("F:")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app273">
+      <!--
+       TrackClick 273
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://kanelandil.infinitecampus.org/campus/portal/students/kaneland302.jsp")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app363">
+      <!--
+       TrackClick 363
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://clever.com/oauth/authorize?channel=clever-portal&client_id=c7a52c5c9228e8623a71&confirmed=true&district_id=60d3dcc3019531fac6b94c0b&redirect_uri=https%3A%2F%2Flogin.i-ready.com%2Flogin%2Fclever&response_type=code")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app243">
+      <!--
+       TrackClick 243
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://clever.com/in/kaneland-cmty-unit-sd-302-6b94c0b")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app67">
+      <!--
+       TrackClick 67
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("http://www.lexiacore5.com/?SiteID=9914-7787-2557-4492")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app245">
+      <!--
+       TrackClick 245
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("""C:\Program Files\LexiaStrategies\Lexia.exe""")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app101">
+      <!--
+       TrackClick 101
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("chrome --disable-print-preview https://destiny.kaneroe.org/common/welcome.jsp?context=kaneland")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app283">
+      <!--
+       TrackClick 283
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://clever.com/in/kaneland-cmty-unit-sd-302-6b94c0b")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app84">
+      <!--
+       TrackClick 84
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("wmplayer.exe")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app206">
+      <!--
+       TrackClick 206
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("G:\apps\msmath\mathapp.lnk")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app317">
+      <!--
+       TrackClick 317
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("ms-photos:")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app75">
+      <!--
+       TrackClick 75
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("g:\apps\mt3\mt3.lnk")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app239">
+      <!--
+       TrackClick 239
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://www.mobymax.com/il3841")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app129">
+      <!--
+       TrackClick 129
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("G:\apps\national\national.lnk")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app265">
+      <!--
+       TrackClick 265
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://adfs.kaneland.org/adfs/ls/auth/integrated/?wa=wsignin1.0&wtrealm=urn:federation:MicrosoftOnline&wctx=wa%3Dwsignin1.0%26rpsnv%3D4%26ver%3D6.4.6456.0%26wp%3DMCMBI%26wreply%3Dhttps:%252F%252Fportal.office.com%252Flanding.aspx%253Ftarget%253D%25252fdefault.aspx%26lc%3D1033%26id%3D501392")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app103">
+      <!--
+       TrackClick 103
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("mspaint.exe")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app315">
+      <!--
+       TrackClick 315
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("ms-paint:")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app39">
+      <!--
+       TrackClick 39
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("http://discoverer.sirs.com")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app194">
+      <!--
+       TrackClick 194
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("""G:\APPS\Quiz Show\Quiz Show SE\QUIZSHOW.lnk""")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app275">
+      <!--
+       TrackClick 275
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://h100003858.education.scholastic.com/slms/studentaccess")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app107">
+      <!--
+       TrackClick 107
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("""G:\apps\Read Naturally\Read Naturally Client\rnse_np.lnk""")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app352">
+      <!--
+       TrackClick 352
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://sso.rumba.pk12ls.com/sso/login?service=https://cat.easybridge.pk12ls.com/ca/dashboard.htm&idpmetadata=https://www.kaneland.org")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app380">
+      <!--
+       TrackClick 380
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("C:\apps\Scratch\scratch.exe")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app102">
+      <!--
+       TrackClick 102
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("""K:\""")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app4">
+      <!--
+       TrackClick 4
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://edu.sketchup.com/app")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app299">
+      <!--
+       TrackClick 299
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://login.acceleratelearning.com/?to=n12007d23760")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app360">
+      <!--
+       TrackClick 360
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://kanelandcusd4400.smhost.net/lms/sm.view")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app279">
+      <!--
+       TrackClick 279
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("http://student.teachtci.com/student/sign_in")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app371">
+      <!--
+       TrackClick 371
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://clever.com/oauth/authorize?channel=clever-portal&client_id=864e828a4f44ba6c448d&confirmed=true&district_id=60d3dcc3019531fac6b94c0b&redirect_uri=https%3A%2F%2Flearningsite.waysidepublishing.com%2Fsso%2Fclever&response_type=code")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app123">
+      <!--
+       TrackClick 123
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://www.worldbookonline.com/kids/Home")  
+      -->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript" EVENT="OnClick" FOR="app122">
+      <!--
+       TrackClick 122
+       Set WshShell = CreateObject("WScript.Shell")    
+       WshShell.Run ("https://www.worldbookonline.com")  
+      -->
+    </SCRIPT>
+      
+  <STYLE>
+    body { background:#000;color:#fff;font:16px/1.5 system-ui, sans-serif;margin-bottom:0;padding-bottom:0; }
+    a { color:#eee; }
+    a:hover { cursor:pointer;text-decoration:underline; }
+    a:active { border:none; }
+    #apps { margin:30px 0 10px;padding:0;width:100%;}
+    #apps td { color:#eee;padding:7px 7px 35px;overflow:hidden;text-align:center;font-size:12px;width:12%;vertical-align:top; }
+    a {text-decoration:none;outline: none;}
+    #apps td img { display:block;border:none;margin:0 auto 3px; height:80px; filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.6)); }
+    #apps td span { color:#666; }
+    .user-info { position:absolute;top:10px;right:10px;font-size:11px;color:#ccc;text-align:right; }
+    .user-info img { width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-right:5px; }
+    .logout-link { color:#999;text-decoration:underline;margin-left:10px; }
+
+    /* ─── 1. body + stacking context ─────────────────────────────── */
+    html,body{height:100%;margin:0;color:#fff;font:16px/1.5 system-ui,sans-serif;}
+
+    body{
+      background-color:#000;
+      position:relative;       /* pseudo-element stacking  */
+      overflow-x:hidden;
+    }
+    /* keep launcher content clickable */
+    #apps,.user-info{position:relative;z-index:10;}
+  </STYLE>  
+
+</HEAD>
+
+<BODY>
+<table id="apps" cellspacing="0"><tr><td id="app_308"><a id="app308"><img src="https://kal.kaneland.org/kal/img/ChatGPT_Image_Jun_20__2025__02_06_44_PM_1750446436.png" />-Change Password-</td><td id="app_257"><a id="app257"><img src="https://kal.kaneland.org/kal/img/ChatGPT_Image_Jun_20__2025__02_04_59_PM_1750446337.png" />.Log Off.</td><td id="app_357"><a id="app357"><img src="https://kal.kaneland.org/kal/img/aleks.png" />ALEKS</td><td id="app_154"><a id="app154"><img src="https://kal.kaneland.org/kal/img/alfred_icon.png" />Alfreds Interactive Musician</td><td id="app_140"><a id="app140"><img src="https://kal.kaneland.org/kal/img/atrt_icon.png" />ATRT</td><td id="app_153"><a id="app153"><img src="https://kal.kaneland.org/kal/img/audacity_icon.png" />Audacity</td><td id="app_251"><a id="app251"><img src="https://kal.kaneland.org/kal/img/spain.png" />Avancemos @Home Tutor</td><td id="app_201"><a id="app201"><img src="https://kal.kaneland.org/kal/img/ChatGPT_Image_Jun_20__2025__02_44_27_PM_1750448698.png" />Calculator</td></tr><tr><td id="app_382"><a id="app382"><img src="https://kal.kaneland.org/kal/img/canva.png" />Canva</td><td id="app_319"><a id="app319"><img src="https://kal.kaneland.org/kal/img/canvas.png" />Canvas</td><td id="app_344"><a id="app344"><img src="https://kal.kaneland.org/kal/img/CSD.png" />Cavendish Square Digital</td><td id="app_242"><a id="app242"><img src="https://kal.kaneland.org/kal/img/none.png" />Code Blocks</td><td id="app_156"><a id="app156"><img src="https://kal.kaneland.org/kal/img/colon_icon.png" />Colonization</td><td id="app_379"><a id="app379"><img src="https://kal.kaneland.org/kal/img/de3_1750367839.png" />DiscoveryEd</td><td id="app_281"><a id="app281"><img src="https://kal.kaneland.org/kal/img/ChatGPT_Image_Jun_20__2025__01_50_43_PM_1750445561.png" />District Website</td><td id="app_53"><a id="app53"><img src="https://kal.kaneland.org/kal/img/eb_ico.png" />Encyclopaedia Britannica</td></tr><tr><td id="app_9"><a id="app9"><img src="https://kal.kaneland.org/kal/img/examview_icon.png" />ExamView Player</td><td id="app_202"><a id="app202"><img src="https://kal.kaneland.org/kal/img/none.png" />Explode the Code</td><td id="app_334"><a id="app334"><img src="https://kal.kaneland.org/kal/img/freedomflix.png" />FreedomFlix</td><td id="app_343"><a id="app343"><img src="https://kal.kaneland.org/kal/img/Gale.png" />Gale: Opposing Viewpoints in Con...</td><td id="app_18"><a id="app18"><img src="https://kal.kaneland.org/kal/img/geosketch.png" />Geometer's Sketchpad</td><td id="app_213"><a id="app213"><img src="https://kal.kaneland.org/kal/img/gmail.png" />Gmail</td><td id="app_231"><a id="app231"><img src="https://kal.kaneland.org/kal/img/Chrome.png" />Google Chrome</td><td id="app_262"><a id="app262"><img src="https://kal.kaneland.org/kal/img/GoogleClassroom.png" />Google Classroom</td></tr><tr><td id="app_289"><a id="app289"><img src="https://kal.kaneland.org/kal/img/Drive.png" />Google Drive</td><td id="app_3"><a id="app3"><img src="https://kal.kaneland.org/kal/img/ge2_1750447149.png" />Google Earth</td><td id="app_362"><a id="app362"><img src="https://kal.kaneland.org/kal/img/hmhco.png" />HMH Ed</td><td id="app_252"><a id="app252"><img src="https://kal.kaneland.org/kal/img/none.png" />Holt One-Stop Student</td><td id="app_160"><a id="app160"><img src="https://kal.kaneland.org/kal/img/none.png" />Holt PuzzlePro Player</td><td id="app_37"><a id="app37"><img src="https://kal.kaneland.org/kal/img/homedir.png" />Home Directory</td><td id="app_273"><a id="app273"><img src="https://kal.kaneland.org/kal/img/IC.png" />Infinite Campus</td><td id="app_363"><a id="app363"><img src="https://kal.kaneland.org/kal/img/iready.png" />iReady</td></tr><tr><td id="app_243"><a id="app243"><img src="https://kal.kaneland.org/kal/img/IXL.png" />IXL</td><td id="app_67"><a id="app67"><img src="https://kal.kaneland.org/kal/img/lexia_ico.png" />Lexia Core 5</td><td id="app_245"><a id="app245"><img src="https://kal.kaneland.org/kal/img/Lexia2.png" />Lexia Strategies</td><td id="app_101"><a id="app101"><img src="https://kal.kaneland.org/kal/img/folett_1750366533.png" />Library Catalog</td><td id="app_283"><a id="app283"><img src="https://kal.kaneland.org/kal/img/mcgrawhill.png" />McGraw-Hill</td><td id="app_84"><a id="app84"><img src="https://kal.kaneland.org/kal/img/winmp_ico.png" />Media Player</td><td id="app_206"><a id="app206"><img src="https://kal.kaneland.org/kal/img/none.png" />Microsoft Math</td><td id="app_317"><a id="app317"><img src="https://kal.kaneland.org/kal/img/msphotos.png" />Microsoft Photos</td></tr><tr><td id="app_75"><a id="app75"><img src="https://kal.kaneland.org/kal/img/microtype_ico.png" />MicroType</td><td id="app_239"><a id="app239"><img src="https://kal.kaneland.org/kal/img/mobymax.png" />MobyMax KHMS</td><td id="app_129"><a id="app129"><img src="https://kal.kaneland.org/kal/img/national_ico.png" />National Inspirer</td><td id="app_265"><a id="app265"><img src="https://kal.kaneland.org/kal/img/office365.png" />Office 365</td><td id="app_103"><a id="app103"><img src="https://kal.kaneland.org/kal/img/paint_ico.png" />Paint</td><td id="app_315"><a id="app315"><img src="https://kal.kaneland.org/kal/img/Paint3D.png" />Paint 3D (Windows10)</td><td id="app_39"><a id="app39"><img src="https://kal.kaneland.org/kal/img/proq.png" />ProQuest</td><td id="app_194"><a id="app194"><img src="https://kal.kaneland.org/kal/img/none.png" />Quiz Show</td></tr><tr><td id="app_275"><a id="app275"><img src="https://kal.kaneland.org/kal/img/read180.png" />Read 180 Student</td><td id="app_107"><a id="app107"><img src="https://kal.kaneland.org/kal/img/readnaturally_ico.png" />Read Naturally</td><td id="app_352"><a id="app352"><img src="https://kal.kaneland.org/kal/img/savvas.png" />Savvas EasyBridge</td><td id="app_380"><a id="app380"><img src="https://kal.kaneland.org/kal/img/Scratch.png" />Scratch</td><td id="app_102"><a id="app102"><img src="https://kal.kaneland.org/kal/img/ChatGPT_Image_Jun_20__2025__02_54_49_PM_1750449342.png" />Shared Files: Student</td><td id="app_4"><a id="app4"><img src="https://kal.kaneland.org/kal/img/sketchup_icon_1750365718.png" />SketchUp</td><td id="app_299"><a id="app299"><img src="https://kal.kaneland.org/kal/img/stemscopes.png" />STEMscopes</td><td id="app_360"><a id="app360"><img src="https://kal.kaneland.org/kal/img/successmaker.png" />SuccessMaker</td></tr><tr><td id="app_279"><a id="app279"><img src="https://kal.kaneland.org/kal/img/TCI.png" />TCI Science Student</td><td id="app_371"><a id="app371"><img src="https://kal.kaneland.org/kal/img/wayside.png" />Wayside</td><td id="app_123"><a id="app123"><img src="https://kal.kaneland.org/kal/img/worldbook_ico.png" />World Book Kids</td><td id="app_122"><a id="app122"><img src="https://kal.kaneland.org/kal/img/worldbook_ico.png" />World Book Online</td></tr></table></BODY>
+</HTML>
